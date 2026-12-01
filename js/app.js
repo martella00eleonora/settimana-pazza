@@ -404,7 +404,8 @@
   const beforeStart = () => !S.trial && NOW() < START.getTime();
   /* per chi non è admin il programma è coperto fino al 1° dicembre, poi si vede tutto.
      Le note con notesFrom (la sorpresa della festa del 27) compaiono solo dal 21 a mezzanotte */
-  const notesOf = a => a.notesFrom && beforeStart() && !S.admin ? [] : (a.notes || []);
+  /* notesFrom si legge anche da js/dati.js, così la sorpresa resta nascosta anche se il database non è ancora aggiornato */
+  const notesOf = a => (a.notesFrom || SEED.activities[a.id]?.notesFrom) && beforeStart() && !S.admin ? [] : (a.notes || []);
   function renderDays(){
     if (beforeStart() && !S.admin && NOW() < PROGRAM_FROM.getTime()){
       $("days").innerHTML = "";
