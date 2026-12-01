@@ -56,14 +56,14 @@ Tutto il resto, dentro una funzione che parte subito (`(function(){ ... })()`). 
 | Sezione | Cosa c'è |
 |---|---|
 | orologio | `NOW()`: l'ora dell'app (con lo spostamento della prova generale) |
-| calendario | `DAYS` (21–27), inizio e fine settimana (`START`, `END`), `PROGRAM_FROM` (1° dicembre: titoli del programma) e `POINTS_FROM` (21 alle 19: si aprono i punti) |
+| calendario | `DAYS` (21–27), inizio e fine settimana (`START`, `END`), `PROGRAM_FROM` (1° dicembre: si scopre il programma) e `POINTS_FROM` (21 alle 19: si aprono i punti) |
 | archivio locale | lo stesso `db` di `db-online.js`, ma salvato in `localStorage` |
 | stato | l'oggetto `S`: giocatori, punti, attività, scheda aperta, admin sì/no, prova in corso |
 | serata in corso | `currentDay()` (la giornata cambia alle 6), `live()`, `pointsYet()` (sono già le 19 del 21?), `assignOpen()` (si possono dare punti?), `frozen()` (è tutto chiuso?), `hiddenDay()` (giornata coperta?), `allPoints()` (aggiunge i Malus Ele e i Jolly calcolati) |
 | conto alla rovescia e chiusura | la testata, le palline delle giornate, il conto verso il 21 |
 | modalità | cosa vede l'admin e cosa gli altri; l'Area admin |
 | classifica | `ranked()`, podio, card, classifica per giornata, "Ieri in breve" |
-| programma | le card delle attività e delle mini-sfide; `titlesOnly()` (dal 1° al 20 dicembre solo i titoli) e `rulesShown(giorno)` (i punti delle attività si vedono dal giorno stesso) |
+| programma | le card delle attività e delle mini-sfide; `notesOf(attività)` nasconde fino al 21 le note con `notesFrom` (la sorpresa della festa del 27) |
 | storico | filtri e voci raggruppate per giornata |
 | regole | Direttivo, Jolly presidenziale, bonus e malus |
 | pannelli | i fogli che si aprono dal basso: dare punti (`openMulti`), mini-sfide, prova di una giornata (`setTrial`) |

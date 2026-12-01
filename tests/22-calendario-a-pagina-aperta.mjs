@@ -30,8 +30,8 @@ const dai = async (pid) => { await adm.tap(`.row[data-open="${pid}"]`); await ad
 await adm.tap('[data-tab="programma"]');
 
 await tappa('30/11 23:59', new Date(2026,10,30,23,59,0), {amico:'coperto', puntiAperti:false});
-await tappa('1/12 00:01', new Date(2026,11,1,0,1,0), {amico:'titoli', puntiAperti:false});
-await tappa('20/12 23:59', new Date(2026,11,20,23,59,0), {amico:'titoli', puntiAperti:false});
+await tappa('1/12 00:01', new Date(2026,11,1,0,1,0), {amico:'dettagli', puntiAperti:false});
+await tappa('20/12 23:59', new Date(2026,11,20,23,59,0), {amico:'dettagli', puntiAperti:false});
 await tappa('21/12 00:01', new Date(2026,11,21,0,1,0), {amico:'dettagli', puntiAperti:false});
 await tappa('21/12 06:01', new Date(2026,11,21,6,1,0), {oggi:'2026-12-21', amico:'dettagli', puntiAperti:false});
 await tappa('21/12 18:59', new Date(2026,11,21,18,59,0), {oggi:'2026-12-21', puntiAperti:false});

@@ -30,7 +30,8 @@ const SEED = {
     santa: A("2026-12-25", 4, "Secret Santa", "", ["Ognuno fa un regalo a un amico estratto a sorte."], []),
     tombola: A("2026-12-25", 5, "Tombolone", "", ["Massimo 3 partite.", "Premi casuali: un regalo a testa, portato o fatto a mano."], [["Tombola", 1]]),
     shooting: A("2026-12-26", 6, "Giornata shooting", "A tema con il tuo mese: outfit e oggettistica varia", ["Una persona per ogni mese: il mese si scopre all'inaugurazione."], [["Non sei vestito a tema", -1]]),
-    festa: A("2026-12-27", 7, "Festa nazionale: si torna nel 2008", "", ["Auguri Cristiana per i tuoi 8 anni!"], []),
+    /* la nota della festa è una sorpresa: per chi non è admin compare solo dal 21 a mezzanotte */
+    festa: {...A("2026-12-27", 7, "Festa nazionale: si torna nel 2008", "", ["Auguri Cristiana per i tuoi 8 anni!"], []), notesFrom: "2026-12-21"},
     premi: A("2026-12-27", 8, "Premiazione finale", "", ["Chi è in testa alla classifica vince la Settimana Pazza Winter 26/27."], [])
   },
   presets: Object.fromEntries([

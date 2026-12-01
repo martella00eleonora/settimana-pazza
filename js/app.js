@@ -402,14 +402,13 @@
   const whoList = (who, day) => hiddenDay(day) ? `<span class="none">?? · si scopre il 28</span>`
     : who.length ? who.map(p => `<span class="mini" style="--pc:${colorOf(p)}" title="${esc(p.name)}">${esc(p.name)}</span>`).join("") : `<span class="none">Ancora nessuno</span>`;
   const beforeStart = () => !S.trial && NOW() < START.getTime();
-  /* per chi non è admin: programma coperto fino al 1° dicembre, poi solo i titoli fino al 21 */
-  const titlesOnly = () => beforeStart() && !S.admin;
-  /* i punti delle attività si scoprono giorno per giorno (dalle 6 della giornata); l'admin li vede sempre */
-  const rulesShown = d => S.admin || d <= currentDay();
+  /* per chi non è admin il programma è coperto fino al 1° dicembre, poi si vede tutto.
+     Le note con notesFrom (la sorpresa della festa del 27) compaiono solo dal 21 a mezzanotte */
+  const notesOf = a => a.notesFrom && beforeStart() && !S.admin ? [] : (a.notes || []);
   function renderDays(){
-    if (titlesOnly() && NOW() < PROGRAM_FROM.getTime()){
+    if (beforeStart() && !S.admin && NOW() < PROGRAM_FROM.getTime()){
       $("days").innerHTML = "";
-      $("dayview").innerHTML = `<div class="covered"><div class="q" aria-hidden="true">?</div><b>Il programma è una sorpresa</b><p>Si svela martedì 1° dicembre. I dettagli di ogni giornata arrivano lunedì 21.</p></div>`;
+      $("dayview").innerHTML = `<div class="covered"><div class="q" aria-hidden="true">?</div><b>Il programma è una sorpresa</b><p>Si svela martedì 1° dicembre.</p></div>`;
       return;
     }
     const cd = currentDay(), isLive = live();
@@ -420,7 +419,6 @@
     const head = `<div class="dayhead"><span class="big">${dt(S.day).getDate()}</span><div><div class="t1">${esc(wdLong(S.day))}</div>${DAYNAME[S.day] ? `<div class="t2">${esc(DAYNAME[S.day])}</div>` : ""}</div></div>`;
     const lock = d => `<span class="locked admin-only">${isLive && d < cd ? "Giornata chiusa" : isLive && d === cd && !pointsYet() ? "Si segna dalle 19" : isLive && d === cd ? "Dalle 23 solo certificati" : "Si segna durante la giornata"}</span>`;
     const card = a => {
-      if (titlesOnly()) return `<li class="act"><div class="act-h"><span class="act-ic" aria-hidden="true">${ICONS[a.id] || "✦"}</span><div class="act-ht"><h3>${esc(a.title)}</h3></div></div></li>`;
       const sums = {};
       for (const e of allPoints()) if (e.activityId === a.id && player(e.playerId)) sums[e.playerId] = (sums[e.playerId]||0) + (Number(e.delta)||0);
       const best = Object.entries(sums).sort((x,y) => y[1]-x[1])[0];
@@ -428,17 +426,15 @@
         : best && best[1] > 0 ? `In testa qui: <b>${esc(player(best[0]).name)}</b> (${sign(best[1])})` : (Object.keys(sums).length ? "Per ora solo malus in questa attività" : "Ancora nessun punto in questa attività");
       return `<li class="act">
         <div class="act-h"><span class="act-ic" aria-hidden="true">${ICONS[a.id] || "✦"}</span><div class="act-ht"><h3>${esc(a.title)}</h3>${a.dress ? `<span class="tag dress">Dress code · ${esc(a.dress)}</span>` : ""}</div></div>
-        ${(a.notes||[]).length ? `<ul class="notes">${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
-        ${(a.rules||[]).length && !rulesShown(a.day) ? `<p class="none rules-soon">I punti di questa attività si scoprono il giorno stesso.</p>` : ""}
-        ${(a.rules||[]).length && rulesShown(a.day) ? `<div><div class="lbl">Punti della giornata</div><ul class="rlist">${a.rules.map((r,i) => `<li class="rrow ${r.delta>=0?"b":"m"}"><span class="lpt ${r.delta>=0?"b":"m"}">${sign(r.delta)}</span>
+        ${notesOf(a).length ? `<ul class="notes">${notesOf(a).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+        ${(a.rules||[]).length ? `<div><div class="lbl">Punti della giornata</div><ul class="rlist">${a.rules.map((r,i) => `<li class="rrow ${r.delta>=0?"b":"m"}"><span class="lpt ${r.delta>=0?"b":"m"}">${sign(r.delta)}</span>
             <span class="rt"><b>${esc(r.label)}</b><span class="rwho">${whoList(takers(a.id, r.label, a.day), a.day)}</span></span>
             ${isNow ? `<button class="btn small gold admin-only" data-mark="r:${esc(a.id)}:${i}">Segna chi</button>` : lock(a.day)}</li>`).join("")}</ul></div>` : ""}
         ${a.id === "premi" ? `<div><div class="lbl">Certificati della serata</div>${certsHTML(a.day)}${certOpen() && S.day === cd ? `<button class="btn gold admin-only" data-cert="1" type="button" style="margin-top:8px">Consegna certificati</button>` : ""}</div>` : ""}
-        ${rulesShown(a.day) ? `<div class="foot"><span>${foot}</span></div>` : ""}
+        <div class="foot"><span>${foot}</span></div>
       </li>`;
     };
-    const soon = titlesOnly() && acts.length ? `<p class="closed">Dress code, regole e punti si scoprono lunedì 21 dicembre.</p>` : "";
-    const body = acts.length ? `${soon}<ul class="acts">${acts.map(card).join("")}</ul>`
+    const body = acts.length ? `<ul class="acts">${acts.map(card).join("")}</ul>`
       : `<div class="free"><b>Giornata libera</b>Niente in programma, per ora.</div>`;
     const ex = extrasOf(S.day);
     const minis = ex.length ? `<div class="act minis"><div class="act-h"><span class="act-ic" aria-hidden="true">⚡</span><div class="act-ht"><h3>Mini-sfide</h3><span class="tag">create al volo durante la giornata</span></div></div><ul class="rlist">${ex.map(x => `<li class="rrow ${x.delta>=0?"b":"m"}"><span class="lpt ${x.delta>=0?"b":"m"}">${sign(x.delta)}</span>
@@ -1395,7 +1391,7 @@
     if (!S.admin || !S.activities.length) return;
     /* il programma nell'app non si modifica: il database segue sempre js/dati.js (le attività tolte solo se nessun punto le usa) */
     /* il database online può riordinare i campi delle regole: si confrontano solo i valori */
-    const actKey = a => JSON.stringify([a.day, a.order, a.title, a.dress || "", a.notes || [], (a.rules || []).map(r => [r.label, Number(r.delta)])]);
+    const actKey = a => JSON.stringify([a.day, a.order, a.title, a.dress || "", a.notes || [], a.notesFrom || "", (a.rules || []).map(r => [r.label, Number(r.delta)])]);
     const sameAct = (a, b) => actKey(a) === actKey(b);
     for (const [id, v] of Object.entries(SEED.activities)){ const cur = S.activities.find(a => a.id === id); if (!cur || !sameAct(cur, v)) await write(() => db.doc("activities/" + id).set(v)); }
     for (const a of S.activities) if (!SEED.activities[a.id] && !S.points.some(e => e.activityId === a.id)) await write(() => db.doc("activities/" + a.id).delete());

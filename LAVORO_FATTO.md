@@ -71,7 +71,7 @@ Ogni cartella ha un suo `README.md` che spiega i file nel dettaglio. Le prove au
 - Dal 26: classifica coperta con "??" per chi non è admin.
 
 **Programma.** Le giornate una per una, con le attività come card (titolo, dress code, note, regole a punti con chi le ha prese). Per l'admin c'è "Segna chi" su ogni regola. Le mini-sfide create al volo hanno la loro card.
-Per chi non è admin il programma si scopre **a tappe**: coperto fino al 30 novembre, dal 1° dicembre solo i titoli, dal 21 a mezzanotte descrizioni e dress code di tutti i giorni, e i punti di ogni attività il giorno stesso, dalle 6 del mattino (prima, al loro posto, c'è scritto «I punti di questa attività si scoprono il giorno stesso»).
+Per chi non è admin il programma è coperto fino al 30 novembre; dal 1° dicembre si vede tutto, tranne la nota a sorpresa della festa del 27 («Auguri Cristiana per i tuoi 8 anni!»), che compare dal 21 a mezzanotte. (Per una settimana, dal 21/11 al 30/11, era previsto a tappe: solo titoli dal 1° dicembre e punti giorno per giorno. Il 1° dicembre l'utente ha deciso di mostrare subito tutto.)
 
 **Storico.** In cima "Ieri in breve" (riepilogo della giornata prima, con Mostra/Nascondi). Sotto, filtri a bottoni per giornata e per persona, e le voci raggruppate per giornata in un unico riquadro.
 
@@ -80,7 +80,7 @@ Per chi non è admin il programma si scopre **a tappe**: coperto fino al 30 nove
 ## 4. Le regole del gioco che l'app applica da sola
 
 - **La giornata cambia alle 6 del mattino**: alle 2 di notte si segna ancora sulla serata prima.
-- **Programma a tappe**: per chi non è admin è coperto fino al 1° dicembre; dal 1° dicembre si vedono i giorni con i soli titoli delle attività; dal 21 a mezzanotte anche dress code e descrizioni di tutti i giorni; i punti di ogni attività compaiono il giorno stesso (dalle 6), l'admin li vede sempre.
+- **Programma**: per chi non è admin è coperto fino al 30 novembre; dal 1° dicembre si vede tutto (descrizioni, dress code e punti), tranne la nota a sorpresa della festa del 27, che compare dal 21 a mezzanotte (campo `notesFrom` in `js/dati.js`). L'admin vede sempre tutto.
 - **Punti dal 21 alle 19**: prima la settimana è partita ma non si segna niente (in modalità prova invece sì).
 - **Pagina lasciata aperta**: ogni 30 secondi l'app ricontrolla l'ora e, se è scattata una tappa (giornata nuova, programma, punti, certificati, chiusura), si aggiorna da sola. Prima le tappe del programma e le 19 del 21 non erano controllate: corretto il 21/11 (prova 22).
 - **Bonus e malus** valgono "1 volta al giorno" oppure sono "cumulabili". Su uno da una volta, il secondo tentativo dà un avviso.
@@ -174,7 +174,7 @@ Le 22 prove sono nella cartella [`tests/`](tests/README.md), con un README che s
 
 ## 11. Cronologia
 
-Tutto è stato costruito tra il **19 e il 22 novembre 2026**, una richiesta alla volta, guardando ogni volta le schermate.
+Tutto è stato costruito tra il **19 novembre e il 1° dicembre 2026**, una richiesta alla volta, guardando ogni volta le schermate.
 
 | Quando | Cosa |
 |---|---|
@@ -191,6 +191,7 @@ Tutto è stato costruito tra il **19 e il 22 novembre 2026**, una richiesta alla
 | 21/11 sera | Programma aggiornato (pigiama e quiz party il 21, tradizioni al Bar Cappuccini e al Movida il 22, PowerPoint in costume il 23, shooting il 26, compleanno di Cri il 27), programma a tappe (titoli dal 1° dicembre, dettagli dal 21) e punti dal 21 alle 19 |
 | 21/11 notte | Con la pagina aperta l'app si aggiorna da sola anche alle tappe nuove (prova 22); podio con il **duello finale** (finalisti, 3°, duello, roulette lenta a tempo di battito, vincitore, podio completo) |
 | 22/11 | Punti delle attività giorno per giorno (descrizioni dal 21 per tutti); battito del duello più forte; il programma del database non si riscrive più a ogni accesso dell'admin; tolta la striscia della pagina sotto la cerimonia sull'iPhone; documenti aggiornati |
+| 1/12 | Programma tutto visibile da subito; resta nascosta fino al 21 solo la nota a sorpresa della festa del 27 |
 
 La lista completa delle modifiche è nella storia dei commit del repository.
 
