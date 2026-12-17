@@ -6,6 +6,10 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lsGet = k => { try { return localStorage.getItem(k); } catch(_){ return null; } };
   const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(_){} };
+  /* modalità prova (Prova una giornata, Settimana finta, Cerimonia di prova): tolta dal sito vero il 17/12.
+     Resta solo nelle copie delle prove automatiche, che scrivono MODALITA_PROVA = true nel loro config.js */
+  const TRIAL_ON = typeof MODALITA_PROVA !== "undefined" && MODALITA_PROVA === true;
+  if (!TRIAL_ON){ lsSet("sp-prova", null); lsSet("sp-prova-chiusa", null); }
 
   /* ---------- orologio ----------
      NOW() è l'ora dell'app: quella vera, spostata in avanti durante la prova generale (js/config.js). */
@@ -63,7 +67,7 @@
   }
 
   /* ---------- stato ---------- */
-  const S = {online:false, stagger:true, players:[], points:[], activities:[], presets:[], extras:[], settings:[], boardMode:"week", boardDay:null, tab:"classifica", filter:"", admin: !(typeof SUPABASE_URL === "string" && SUPABASE_URL) && lsGet("sp-admin") === "1", day: null, trial: lsGet("sp-prova")};
+  const S = {online:false, stagger:true, players:[], points:[], activities:[], presets:[], extras:[], settings:[], boardMode:"week", boardDay:null, tab:"classifica", filter:"", admin: !(typeof SUPABASE_URL === "string" && SUPABASE_URL) && lsGet("sp-admin") === "1", day: null, trial: TRIAL_ON ? lsGet("sp-prova") : null};
   let db = null, pinOpen = false, prevTotals = {};
 
   /* ---------- serata in corso ----------
@@ -235,7 +239,7 @@
     document.body.classList.toggle("viewer", !S.admin);
     $("adm-fab").classList.toggle("on", S.admin);
     $("adm-fab-t").textContent = S.admin ? "Admin attivo" : "Admin";
-    $("mode-label").textContent = S.admin ? "Sei dentro: puoi segnare punti, provare le giornate e, a fine settimana, svelare il vincitore."
+    $("mode-label").textContent = S.admin ? (TRIAL_ON ? "Sei dentro: puoi segnare punti, provare le giornate e, a fine settimana, svelare il vincitore." : "Sei dentro: puoi segnare punti e, a fine settimana, svelare il vincitore.")
       : S.online ? "Entra con email e password dell'admin. Chi guarda e basta non ha bisogno di entrare." : "Inserisci il PIN dell'admin. La prima volta lo scegli tu.";
     $("f-pin").hidden = S.admin; $("adm-tools").hidden = !S.admin;
     $("pg-bar").hidden = !SHIFT_PROVA;
@@ -254,7 +258,7 @@
     $("in-pin").inputMode = S.online ? "text" : "numeric";
     $("in-pin").placeholder = S.online ? "Password" : lsGet("sp-pin") ? "PIN admin" : "Scegli un PIN";
     $("pin-go").textContent = S.online ? "Accedi" : lsGet("sp-pin") ? "Entra" : "Imposta";
-    $("trial-chips").parentElement.hidden = frozen() && !trialDone();
+    $("trial-chips").parentElement.hidden = !TRIAL_ON || (frozen() && !trialDone());
     $("trial-chips").innerHTML = DAYS.map(d => `<button type="button" class="tchip ${d === S.trial ? "on" : ""}" data-trial="${d}"><span>${esc(wdShort(d))}</span><b>${dt(d).getDate()}</b></button>`).join("")
       + `<button type="button" class="tchip wide" data-trial="closing"><span>prova la</span><b>Cerimonia</b></button>`
       + (S.online ? `<button type="button" class="tchip wide live" data-trial="closing-live"><span>per tutti</span><b>Cerimonia in diretta</b></button>` : "")
@@ -1386,6 +1390,7 @@
     if (!S.admin || S.trial) return;
     for (const e of S.points.filter(x => x.trial)) await write(() => db.doc("points/" + e.id).delete());
     for (const x of S.extras.filter(x => x.trial)) await write(() => db.doc("extras/" + x.id).delete());
+    for (const x of S.settings.filter(x => x.trial || x.id === "messaggio-prova")) await write(() => db.doc("settings/" + x.id).delete());
   }
   /* programma e bonus/malus: l'admin, quando entra, allinea il database a js/dati.js */
   async function addMissingSeed(){

@@ -51,10 +51,7 @@ I punti si salvano **nel browser** in cui apri il file, non nel file. Quindi:
 ## Admin
 
 - **Area admin**: il pulsante con la chiave, in alto a destra. Online si entra con email e password; in locale, la prima volta, si sceglie un PIN di almeno 4 cifre.
-- **Prova una giornata**: bottoni dal 21 al 27. I punti di prova li vede solo l'admin e si cancellano con *Esci dalla prova*.
-- **Riempi con una settimana finta**: prepara da sola una settimana di prova già giocata e porta la prova al 27.
-- **Cerimonia**: prova la cerimonia solo sul telefono dell'admin. **Cerimonia in diretta**: la stessa prova, vista anche dagli altri telefoni.
-- Queste tre prove vanno tolte prima del 21 dicembre.
+- **La modalità prova è stata tolta il 17 dicembre** (Prova una giornata, Settimana finta, Cerimonia e Cerimonia in diretta di prova). Nel codice resta, ma si accende solo nelle copie delle prove automatiche, che scrivono `MODALITA_PROVA = true` nel loro `js/config.js`. Sul sito vero non c'è modo di accenderla; se nel telefono dell'admin era rimasta una prova attiva, si chiude da sola, e quando l'admin entra i dati di prova rimasti nel database si cancellano.
 
 ## Regole che l'app applica da sola
 

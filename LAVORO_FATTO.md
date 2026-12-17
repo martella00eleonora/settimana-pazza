@@ -97,6 +97,7 @@ Per chi non è admin il programma è coperto fino al 30 novembre; dal 1° dicemb
 Si apre dal pulsante con la chiave, in alto a destra.
 
 - **Accesso**: online con email e password, in locale con un PIN.
+- **Le prove qui sotto sono state tolte dal sito vero il 17 dicembre**: restano nel codice solo per le prove automatiche (`MODALITA_PROVA = true` nel `config.js` delle copie di prova). Quando l'admin entra, l'app cancella i dati di prova rimasti nel database.
 - **Prova una giornata**: bottoni dal 21 al 27, più "Cerimonia" ed "Esci dalla prova". I punti di prova li vede solo l'admin e si cancellano uscendo.
 - **Riempi con una settimana finta**: crea da sola una settimana di prova già giocata (bonus, malus, Jolly, mini-sfide, certificati, messaggio del Presidente) e porta la prova al 27. Ogni volta i dati sono diversi.
 - **Cerimonia**: la prova della cerimonia, solo sul telefono dell'admin.
@@ -157,7 +158,7 @@ Ogni modifica è stata provata con **Playwright** (un browser comandato da scrip
 - la cerimonia completa, con le foto di ogni pagina, guardate prima di dire che andava bene;
 - iPhone SE, iPhone 13, Pixel 7, iPad e computer: nessuna pagina più larga dello schermo.
 
-Le 22 prove sono nella cartella [`tests/`](tests/README.md), con un README che spiega come sono scritte e come lanciarle. Prima di ogni pubblicazione si lanciano tutte.
+Le 23 prove sono nella cartella [`tests/`](tests/README.md), con un README che spiega come sono scritte e come lanciarle. Prima di ogni pubblicazione si lanciano tutte.
 
 ## 10. Problemi incontrati e come sono stati risolti
 
@@ -175,7 +176,7 @@ Le 22 prove sono nella cartella [`tests/`](tests/README.md), con un README che s
 
 ## 11. Cronologia
 
-Tutto è stato costruito tra il **19 novembre e il 1° dicembre 2026**, una richiesta alla volta, guardando ogni volta le schermate.
+Tutto è stato costruito tra il **19 novembre e il 17 dicembre 2026**, una richiesta alla volta, guardando ogni volta le schermate.
 
 | Quando | Cosa |
 |---|---|
@@ -193,13 +194,14 @@ Tutto è stato costruito tra il **19 novembre e il 1° dicembre 2026**, una rich
 | 21/11 notte | Con la pagina aperta l'app si aggiorna da sola anche alle tappe nuove (prova 22); podio con il **duello finale** (finalisti, 3°, duello, roulette lenta a tempo di battito, vincitore, podio completo) |
 | 22/11 | Punti delle attività giorno per giorno (descrizioni dal 21 per tutti); battito del duello più forte; il programma del database non si riscrive più a ogni accesso dell'admin; tolta la striscia della pagina sotto la cerimonia sull'iPhone; documenti aggiornati |
 | 1/12 | Programma tutto visibile da subito; resta nascosta fino al 21 solo la nota a sorpresa della festa del 27 |
+| 17/12 | Tolta dal sito vero la modalità prova (resta solo per le prove automatiche); l'admin entrando cancella anche le impostazioni di prova rimaste; prova 23 |
 
 La lista completa delle modifiche è nella storia dei commit del repository.
 
 ## 12. Cosa resta da fare prima del 21 dicembre
 
-- Togliere dall'Area admin **Prova una giornata**, **Riempi con una settimana finta** e **Cerimonia in diretta**.
-- Controllare che nel database non siano rimasti dati di prova.
+- ~~Togliere dall'Area admin **Prova una giornata**, **Riempi con una settimana finta** e **Cerimonia in diretta**~~: fatto il 17 dicembre.
+- Entrare una volta da admin dopo il 17 dicembre: l'app cancella i dati di prova rimasti nel database (agli ospiti sono nascosti, quindi si vedono solo da admin).
 - Consigliato: una prova della cerimonia in diretta con 2-3 telefoni veri (volume, connessione, «Attiva l'audio») e una prova del duello sull'iPhone per controllare che la striscia non ci sia più.
 - Facoltativo: la foto di Giorgio con lo sfondo colorato, da mettere in `PHOTOS_FUN`.
 

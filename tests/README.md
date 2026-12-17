@@ -47,6 +47,7 @@ Per ogni prova esce `OK` o `FALLITA`. Quello che ogni prova ha scritto, e le fot
 | 20 Jolly presidenziale online | con il database finto: l'avviso del Jolly compare e conta anche un bonus salvato con il testo vecchio |
 | 21 programma a tappe | programma coperto a novembre, dal 1° dicembre tutto visibile tranne la nota a sorpresa della festa del 27, che compare dal 21 a mezzanotte; i punti si segnano dal 21 alle 19 |
 | 22 calendario a pagina aperta | due telefoni (admin e amico) con la pagina mai ricaricata dal 30/11 al 28/12: programma coperto → titoli → dettagli, punti dalle 19 del 21, cambio di giornata alle 6, classifica coperta dal 26, solo certificati dalle 23 del 27, «Scopri il vincitore» a mezzanotte |
+| 23 niente modalità prova | su una copia con il `config.js` vero: nell'Area admin non ci sono più le prove, e una prova rimasta attiva nel telefono si chiude da sola |
 
 ## Come sono scritte
 
@@ -81,5 +82,5 @@ Alcuni strumenti che tornano spesso:
 ## Da sapere
 
 - Sono state scritte per il calendario reale del 2026: provano date di novembre e dicembre 2026 con l'orologio finto.
-- Le prove della **modalità prova** (04, 07, 10, 11, 14, 16, 17) smetteranno di servire quando prima del 21 dicembre si toglieranno dall'Area admin "Prova una giornata", "Settimana finta" e "Cerimonia in diretta".
+- **La modalità prova è stata tolta dal sito vero il 17 dicembre**, ma molte prove la usano (cerimonia, settimana finta, copertura…). Per questo `esegui.mjs` scrive `const MODALITA_PROVA = true;` nel `js/config.js` delle copie di prova: lì la modalità prova c'è ancora, sul sito vero no. La prova 23 controlla proprio il sito senza modalità prova.
 - Qualche prova a volte si ferma per lentezza del computer (un'animazione non ancora finita): rilanciandola da sola di solito passa.
