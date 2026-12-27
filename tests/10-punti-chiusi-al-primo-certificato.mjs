@@ -4,7 +4,7 @@ const errs=[]; pg.on('pageerror',e=>errs.push(e.message)); const R={};
 await pg.clock.install({time: new Date(2026,10,20,21,0)});
 await pg.goto('file://'+process.cwd()+'/local-test/index.html'); await pg.evaluate(()=>localStorage.clear()); await pg.reload(); await pg.waitForTimeout(300);
 await pg.tap('#adm-fab'); await pg.fill('#in-pin','1234'); await pg.tap('#pin-go'); await pg.waitForTimeout(300);
-await pg.tap('#adm-fab'); await pg.tap('[data-trial="2026-12-27"]'); await pg.waitForTimeout(300);
+await pg.tap('#adm-fab'); await pg.tap('[data-trial="2026-12-31"]'); await pg.waitForTimeout(300);
 R.multiBefore = !(await pg.isDisabled('#multi-btn')); R.certBtn = await pg.isVisible('#cert-btn');
 await pg.tap('.row[data-open="g0"]'); await pg.$eval('[data-give="p:p0"]', e=>e.click()); await pg.tap('#sh-close');
 await pg.tap('#cert-btn'); await pg.waitForTimeout(200); R.warnText = (await pg.textContent('.ce-head p')).includes('si chiudono i punti');

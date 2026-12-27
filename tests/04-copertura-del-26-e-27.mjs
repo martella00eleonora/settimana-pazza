@@ -7,10 +7,10 @@ await pg.tap('#adm-fab'); await pg.fill('#in-pin','1234'); await pg.tap('#pin-go
 // punto vero il 26
 await pg.tap('.row[data-open="g5"]'); await pg.tap('[data-give="p:p0"]'); await pg.tap('#sh-close');
 // prova lasciata attiva
-await pg.tap('#adm-fab'); await pg.tap('[data-trial="2026-12-27"]'); await pg.waitForTimeout(200);
+await pg.tap('#adm-fab'); await pg.tap('[data-trial="2026-12-31"]'); await pg.waitForTimeout(200);
 await pg.tap('.row[data-open="g0"]'); await pg.tap('[data-give="p:p0"]'); await pg.tap('#sh-close');
 // mezzanotte
-await pg.clock.setSystemTime(new Date(2026,11,28,0,10)); await pg.clock.runFor(31000); await pg.waitForTimeout(300);
+await pg.clock.setSystemTime(new Date(2027,0,1,0,10)); await pg.clock.runFor(31000); await pg.waitForTimeout(300);
 R.trialCleared = await pg.evaluate(()=>localStorage.getItem('sp-prova'));
 R.trialPointsLeft = await pg.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('settimana-pazza-winter-26-27-v5')).points).filter(x=>x.trial).length);
 R.multiDisabled = await pg.isDisabled('#multi-btn');

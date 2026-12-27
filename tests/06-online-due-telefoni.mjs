@@ -51,7 +51,7 @@ await admin.tap('#adm-fab'); await admin.tap('[data-trial="2026-12-26"]'); await
 R.amicoVedeProva = await amico.evaluate(()=>document.body.innerText.includes('prova'));
 await admin.tap('#trial-exit'); await admin.waitForTimeout(400);
 // cerimonia
-await setTime(new Date(2026,11,28,0,10)); await admin.waitForTimeout(500);
+await setTime(new Date(2027,0,1,0,10)); await admin.waitForTimeout(500);
 await admin.tap('[data-reveal="1"]'); await admin.waitForTimeout(500);
 R.amicoCerimonia = await amico.isVisible('#cer');
 for (let i=0;i<40;i++){ const n = await admin.$('#cer:not(.winner) [data-cer="next"]'); if (n){ await n.evaluate(e=>e.click()); await admin.waitForTimeout(400);} }

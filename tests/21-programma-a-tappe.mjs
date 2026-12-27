@@ -24,21 +24,21 @@ check('titoli del 21', JSON.stringify(R.dic21.titoli) === JSON.stringify(["Apert
 check('dettagli del 21 a dicembre', R.dic21.note >= 7 && R.dic21.punti === 2 && R.dic21.dress === 1);
 await pg.screenshot({path: look+'dicembre-21.png', fullPage: true});
 const titoli = {};
-for (const d of ["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27"]){ await day(d); const v = await vista(); titoli[d] = v.titoli; R['v'+d.slice(8)] = {note:v.note, punti:v.punti, dress:v.dress}; }
+for (const d of ["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-30","2026-12-31"]){ await day(d); const v = await vista(); titoli[d] = v.titoli; R['v'+d.slice(8)] = {note:v.note, punti:v.punti, dress:v.dress}; }
 R.titoli = titoli;
 check('titoli della settimana', JSON.stringify(titoli) === JSON.stringify({
   "2026-12-22":["Le tradizioni vanno rispettate"], "2026-12-23":["PowerPoint in costume"], "2026-12-24":["Ape + Pattinaggio"],
-  "2026-12-25":["Secret Santa","Tombolone"], "2026-12-26":["Giornata shooting"], "2026-12-27":["Festa nazionale: si torna nel 2008","Premiazione finale"]}));
+  "2026-12-25":["Secret Santa","Tombolone"], "2026-12-26":["Giornata shooting"], "2026-12-30":["Festa nazionale: si torna nel 2008"], "2026-12-31":["Premiazione finale"]}));
 check('PowerPoint a dicembre', R.v23.note === 2 && R.v23.punti === 3 && R.v23.dress === 1);
 check('shooting a dicembre', R.v26.note === 1 && R.v26.punti === 1 && R.v26.dress === 1);
-await day('2026-12-27'); R.dic27 = await vista();
-check('festa senza sorpresa a dicembre', !/8 anni|Cristiana/.test(R.dic27.testo) && R.dic27.note === 1);   // resta solo la nota della premiazione
+await day('2026-12-30'); R.dic27 = await vista();
+check('festa senza sorpresa a dicembre', !/8 anni|Cristiana/.test(R.dic27.testo) && R.dic27.note === 0);   // con la proroga la festa è da sola il 30
 await pg.screenshot({path: look+'dicembre-27.png'});
 
 // 21 dicembre all'una di notte: compare anche la sorpresa della festa
 await at(new Date(2026,11,21,1,0));
-await day('2026-12-27'); R.notte21 = await vista();
-check('festa svelata il 21', /Auguri Cristiana per i tuoi 8 anni!/.test(R.notte21.testo) && R.notte21.note === 2);
+await day('2026-12-30'); R.notte21 = await vista();
+check('festa svelata il 21', /Auguri Cristiana per i tuoi 8 anni!/.test(R.notte21.testo) && R.notte21.note === 1);
 await pg.screenshot({path: look+'21-festa.png'});
 
 // 21 dicembre alle 10, da admin: punti ancora chiusi

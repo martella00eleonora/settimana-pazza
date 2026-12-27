@@ -32,7 +32,7 @@ const setTime = async (t) => { for (const {page} of pages){ await page.clock.set
 const T = new Date(2026,10,20,21,0);
 const admin = await phone(T); const amico = await phone(T);
 await admin.tap('#adm-fab'); await admin.fill('#in-email','admin@settimana.it'); await admin.fill('#in-pin','segreta'); await admin.tap('#pin-go'); await admin.waitForTimeout(1500);
-await admin.tap('#adm-fab'); await admin.tap('[data-trial="2026-12-27"]'); await admin.waitForTimeout(300);
+await admin.tap('#adm-fab'); await admin.tap('[data-trial="2026-12-31"]'); await admin.waitForTimeout(300);
 for (const [g,p] of [['g0','p0'],['g2','p1'],['g2','p0'],['g5','p1']]){ await admin.tap(`.row[data-open="${g}"]`); await admin.$eval(`[data-give="${p}"]`.replace('="','="p:'), e=>e.click()); await admin.tap('#sh-close'); await admin.waitForTimeout(150); }
 await admin.tap('#cert-btn'); await admin.fill('#ce-label','Miglior ballerino'); await admin.tap('[data-csel="g5"]'); await admin.tap('#ce-go'); await admin.waitForTimeout(200); await admin.tap('#sh-close');
 // la prova normale non arriva all'amico

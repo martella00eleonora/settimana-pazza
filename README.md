@@ -1,6 +1,6 @@
 # Settimana Pazza · Winter Edition 2026
 
-Segnapunti della settimana pazza (21–27 dicembre 2026): classifica, programma per giornata, bonus e malus, Jolly presidenziale, mini-sfide, certificati e cerimonia di chiusura con il duello finale e i fuochi d'artificio.
+Segnapunti della settimana pazza (21–31 dicembre 2026, prorogata il 27/12): classifica, programma per giornata, bonus e malus, Jolly presidenziale, mini-sfide, certificati e cerimonia di chiusura con il duello finale e i fuochi d'artificio.
 
 Online su <https://martella00eleonora.github.io/settimana-pazza/>.
 

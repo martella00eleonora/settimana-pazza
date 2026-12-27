@@ -8,7 +8,7 @@ await pg.tap('[data-tab="programma"]'); await pg.waitForTimeout(300); R.prog21 =
 await pg.screenshot({path:'look/d-prog21.png'});
 await pg.evaluate(k=>{const d=JSON.parse(localStorage.getItem(k)); let n=0; const sc={g0:5,g1:3,g2:3,g3:2,g4:1,g5:6,g6:0,g7:-1,g8:-2,g9:4,g10:1,g11:-3};
  for (const [pid,v] of Object.entries(sc)) d.points['x'+(n++)]={playerId:pid,delta:v,reason:'Prova',activityId:'',day:'2026-12-22',at:new Date('2026-12-22T22:00').getTime()}; localStorage.setItem(k,JSON.stringify(d));},K);
-await pg.clock.setSystemTime(new Date(2026,11,28,0,10)); await pg.reload(); await pg.waitForTimeout(400);
+await pg.clock.setSystemTime(new Date(2027,0,1,0,10)); await pg.reload(); await pg.waitForTimeout(400);
 await pg.tap('#adm-fab'); await pg.fill('#in-pin','1234'); await pg.tap('#pin-go'); await pg.waitForTimeout(300);
 await pg.tap('[data-reveal="1"]'); await pg.waitForTimeout(3600); R.btn0 = await pg.textContent('[data-cer="next"]');
 let steps = 0;

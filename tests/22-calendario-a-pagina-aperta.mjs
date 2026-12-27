@@ -43,9 +43,9 @@ for (const d of [23,24,25]) await tappa(`${d}/12 21:00`, new Date(2026,11,d,21,0
 await tappa('26/12 06:01', new Date(2026,11,26,6,1,0), {oggi:'2026-12-26', puntiAperti:true});
 const cop = await ami.$eval('#count', e=>e.textContent.replace(/\s+/g,' ').trim()); R.push({amico26: cop});
 if (!/coperta/i.test(cop)) bad.push('26/12: per l\'amico la classifica non risulta coperta');
-await tappa('27/12 22:59', new Date(2026,11,27,22,59,0), {oggi:'2026-12-27', puntiAperti:true, certificati:false});
-await tappa('27/12 23:01', new Date(2026,11,27,23,1,0), {oggi:'2026-12-27', puntiAperti:false, certificati:true});
-await tappa('28/12 00:01', new Date(2026,11,28,0,1,0), {puntiAperti:false, vincitore:true});
+await tappa('31/12 22:59', new Date(2026,11,31,22,59,0), {oggi:'2026-12-31', puntiAperti:true, certificati:false});
+await tappa('31/12 23:01', new Date(2026,11,31,23,1,0), {oggi:'2026-12-31', puntiAperti:false, certificati:true});
+await tappa('01/01 00:01', new Date(2027,0,1,0,1,0), {puntiAperti:false, vincitore:true});
 
 console.table(R); console.log(errs, bad.length ? 'NON VA:\n'+bad.join('\n') : 'tutto ok'); await b.close();
 if (errs.length || bad.length) process.exitCode = 1;

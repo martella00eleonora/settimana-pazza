@@ -26,15 +26,15 @@ R.viewerTot = await pg.$eval('[data-tot="g0"]', e=>e.textContent); R.coveredBox 
 await pg.tap('[data-tab="storico"]'); R.viewerLog = await pg.$$eval('.ev .l1', e=>e.map(x=>x.textContent));
 await pg.tap('[data-tab="classifica"]');
 await pg.tap('#adm-fab'); await pg.fill('#in-pin','1234'); await pg.tap('#pin-go');
-// 27 sera: certificati
-await pg.clock.setSystemTime(new Date(2026,11,27,23,10)); await pg.reload(); await pg.waitForTimeout(300);
+// 31 sera: certificati
+await pg.clock.setSystemTime(new Date(2026,11,31,23,10)); await pg.reload(); await pg.waitForTimeout(300);
 R.certBtn = await pg.isVisible('#cert-btn');
 await pg.tap('#cert-btn'); await pg.fill('#ce-label','Miglior ballerino'); await pg.tap('[data-csel="g5"]'); await pg.tap('#ce-go'); await pg.waitForTimeout(200);
 R.certList = (await pg.textContent('#ce-list')).replace(/\s+/g,' ');
 await pg.screenshot({path:'look/j1.png'});
 await pg.tap('#sh-close');
 // 28 00:05: chiusura
-await pg.clock.setSystemTime(new Date(2026,11,28,0,5)); await pg.reload(); await pg.waitForTimeout(300);
+await pg.clock.setSystemTime(new Date(2027,0,1,0,5)); await pg.reload(); await pg.waitForTimeout(300);
 R.revealBtn = await pg.isVisible('[data-reveal="1"]');
 R.assignClosed = await pg.isDisabled('#multi-btn');
 await pg.tap('[data-reveal="1"]'); await pg.waitForTimeout(300); await pg.screenshot({path:'look/j2.png'});

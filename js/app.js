@@ -18,9 +18,10 @@
   const NOW = () => Date.now() + SHIFT_PROVA;
 
   /* ---------- calendario ---------- */
-  const DAYS = ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27"];
-  const DAYNAME = {"2026-12-21":"Si parte","2026-12-24":"Vigilia","2026-12-25":"Natale","2026-12-26":"Tutti in posa","2026-12-27":"Gran finale"};
-  const START = new Date(2026, 11, 21, 0, 0, 0), END = new Date(2026, 11, 28, 0, 0, 0);
+  /* prorogata fino al 31 il 27/12 (febbre e problemi organizzativi): la cerimonia resta con le sette giornate del programma */
+  const DAYS = ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"];
+  const DAYNAME = {"2026-12-21":"Si parte","2026-12-24":"Vigilia","2026-12-25":"Natale","2026-12-26":"Tutti in posa","2026-12-30":"Si torna nel 2008","2026-12-31":"Gran finale"};
+  const START = new Date(2026, 11, 21, 0, 0, 0), END = new Date(2027, 0, 1, 0, 0, 0);
   /* il programma: coperto fino al 1° dicembre, poi solo i titoli, i dettagli dal 21 a mezzanotte (START).
      I punti si segnano dal 21 alle 19. */
   const PROGRAM_FROM = new Date(2026, 11, 1, 0, 0, 0), POINTS_FROM = new Date(2026, 11, 21, 19, 0, 0);
@@ -79,16 +80,16 @@
   const trialDone = () => !!S.trial && lsGet("sp-prova-chiusa") === "1";
   const live = () => (S.trial && NOW() < END && !revealed() && !trialDone()) ? DAYS.includes(S.trial) : (!S.trial && DAYS.includes(currentDay()) && NOW() < END);
   /* Dal 26 (alle 6) la classifica è coperta per chi non è admin, fino a quando il Direttivo la svela */
-  const COVER_FROM = new Date(2026, 11, 26, 6, 0, 0), CERT_DAY = "2026-12-27";
+  const COVER_FROM = new Date(2026, 11, 26, 6, 0, 0), CERT_DAY = "2026-12-31";
   const revealed = () => !!S.settings.find(x => x.id === "main")?.revealed;
   const covered = () => !revealed() && (S.trial ? S.trial >= "2026-12-26" : NOW() >= COVER_FROM.getTime());
   const hidden = () => covered() && !S.admin;
   const hiddenDay = d => hidden() && d >= "2026-12-26";
   /* Il 27: fino alle 23 si assegnano i punti, dalle 23 a mezzanotte solo i certificati.
      In modalità prova sul 27 sono aperti tutti e due, perché la prova non simula l'ora. */
-  const CERT_FROM = new Date(2026, 11, 27, 23, 0, 0);
+  const CERT_FROM = new Date(2026, 11, 31, 23, 0, 0);
   const certHour = () => !S.trial && NOW() >= CERT_FROM.getTime();
-  /* il 27 i punti si chiudono alle 23 oppure appena si consegna il primo certificato */
+  /* il 31 i punti si chiudono alle 23 oppure appena si consegna il primo certificato */
   const certsStarted = () => certsOf(CERT_DAY).some(c => !!c.trial === !!S.trial);
   /* prima delle 19 del 21 la settimana è partita ma i punti non si segnano ancora (in prova sì) */
   const pointsYet = () => !!S.trial || NOW() >= POINTS_FROM.getTime();
@@ -186,9 +187,8 @@
 
   /* ---------- conto alla rovescia e chiusura ---------- */
   let lastCount = "";
-  /* le 7 giornate come palline di Natale appese a un filo */
-  /* le 7 giornate come palline appese a un filo vero: ogni gancio parte dal punto della curva */
-  const ornaments = td => { const i = DAYS.indexOf(td), W = 360, y0 = 10, sag = 34;
+    /* le 7 giornate come palline appese a un filo vero: ogni gancio parte dal punto della curva */
+  const ornaments = td => { const i = DAYS.indexOf(td), W = 60 + (DAYS.length - 1) * 50, y0 = 10, sag = 34;   // con la proroga 11 palline, il filo si allunga
     const yAt = x => { const t = x / W; return y0 + 4 * sag * t * (1 - t); };
     const balls = DAYS.map((d,k) => { const x = 30 + k * 50, yc = yAt(x), len = 10 + (k % 2) * 8, cy = yc + len + 18;
       const st = k < i ? "done" : k === i ? "now" : "next";
@@ -198,8 +198,8 @@
         <circle cx="${x}" cy="${cy}" r="15" class="ball" fill="url(#og-${st})"/>
         <path d="M${x - 9} ${cy - 6} a12 12 0 0 1 8 -6" class="shine"/>
         <text x="${x}" y="${cy + 5}" class="num">${dt(d).getDate()}</text></g>`; }).join("");
-    const lights = Array.from({length:13}, (_, k) => { const x = 5 + k * 27.5; return `<circle cx="${x}" cy="${yAt(x)}" r="2.2" class="bead" style="--k:${k}"/>`; }).join("");
-    return `<div class="orn" role="img" aria-label="Giornata ${i + 1} di 7"><svg viewBox="0 0 ${W} 112" aria-hidden="true">
+    const lights = Array.from({length:Math.round((W - 10) / 27.5) + 1}, (_, k) => { const x = 5 + k * 27.5; return `<circle cx="${x}" cy="${yAt(x)}" r="2.2" class="bead" style="--k:${k}"/>`; }).join("");
+    return `<div class="orn" role="img" aria-label="Giornata ${i + 1} di ${DAYS.length}"><svg viewBox="0 0 ${W} 112" aria-hidden="true">
       <defs><radialGradient id="og-done" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f0c14f"/><stop offset="1" stop-color="#a8781e"/></radialGradient>
         <radialGradient id="og-now" cx=".35" cy=".3"><stop offset="0" stop-color="#ffb3b8"/><stop offset=".45" stop-color="#e0404a"/><stop offset="1" stop-color="#8e1c26"/></radialGradient>
         <radialGradient id="og-next" cx=".35" cy=".3"><stop offset="0" stop-color="#5a7da6"/><stop offset=".5" stop-color="#2b4a70"/><stop offset="1" stop-color="#162a44"/></radialGradient></defs>
@@ -221,7 +221,7 @@
     } else if (live()){
       const td = currentDay(), a = actsOf(td);
       html = `${ornaments(td)}
-        <p class="count-cap">Giornata <b>${DAYS.indexOf(td) + 1} di 7</b> · ${a.length ? `Oggi: <b>${a.map(x => esc(x.title)).join(" + ")}</b>` : "Oggi giornata libera"}${certHour() && live() ? "<br><b>Ora dei certificati</b> fino a mezzanotte" : covered() ? "<br>Classifica coperta fino alla chiusura del 28 a mezzanotte" : ""}</p>`;
+        <p class="count-cap">Giornata <b>${DAYS.indexOf(td) + 1} di ${DAYS.length}</b> · ${a.length ? `Oggi: <b>${a.map(x => esc(x.title)).join(" + ")}</b>` : "Oggi giornata libera"}${certHour() && live() ? "<br><b>Ora dei certificati</b> fino a mezzanotte" : covered() ? "<br>Classifica coperta fino alla chiusura del 31 a mezzanotte" : ""}</p>`;
     } else if (!revealed()){
       html = `<div class="closing"><div class="t2">Chiusura ufficiale</div>
         <p class="count-cap">${S.admin ? "È arrivata la mezzanotte: tocca al Direttivo svelare il vincitore." : "Il Direttivo sta per svelare il vincitore."}</p>
@@ -359,7 +359,7 @@
     $("day-break").innerHTML = "";
     if (S.boardMode === "day"){ renderDayBoard(); return; }
     if (hidden()){
-      $("podium").innerHTML = `<div class="covered"><div class="q" aria-hidden="true">??</div><b>Classifica coperta</b><p>Dal 26 dicembre i punti li vede solo l'admin. Si scopre tutto il 28 a mezzanotte, con la chiusura ufficiale.</p></div>`;
+      $("podium").innerHTML = `<div class="covered"><div class="q" aria-hidden="true">??</div><b>Classifica coperta</b><p>Dal 26 dicembre i punti li vede solo l'admin. Si scopre tutto il 31 a mezzanotte, con la chiusura ufficiale.</p></div>`;
       $("board").innerHTML = [...S.players].sort((a,b) => a.name.localeCompare(b.name)).map(p => rowHTML(p, "?", "??", "punti coperti", "", {lbl:"coperti"})).join("");
       return;
     }
@@ -391,7 +391,7 @@
     if (!days.length){ $("podium").innerHTML = ""; $("board").innerHTML = `<li class="empty">La classifica di giornata parte lunedì 21.</li>`; return; }
     if (!days.includes(S.boardDay)) S.boardDay = days[days.length - 1];
     $("podium").innerHTML = `<div class="dchips">${days.map(d => `<button type="button" data-bday="${d}" aria-pressed="${d === S.boardDay}">${esc(wdShort(d))} ${dt(d).getDate()}</button>`).join("")}</div>`;
-    if (hiddenDay(S.boardDay)){ $("board").innerHTML = `<li class="covered"><div class="q" aria-hidden="true">??</div><b>Giornata coperta</b><p>Si scopre il 28 a mezzanotte.</p></li>`; $("day-break").innerHTML = ""; return; }
+    if (hiddenDay(S.boardDay)){ $("board").innerHTML = `<li class="covered"><div class="q" aria-hidden="true">??</div><b>Giornata coperta</b><p>Si scopre il 31 a mezzanotte.</p></li>`; $("day-break").innerHTML = ""; return; }
     const t = {}, bon = {}, mal = {}; for (const p of S.players){ t[p.id] = 0; bon[p.id] = 0; mal[p.id] = 0; }
     for (const e of allPoints()) if (dayOf(e) === S.boardDay && t[e.playerId] != null){ const d = Number(e.delta)||0; t[e.playerId] += d; if (d > 0) bon[e.playerId] += d; else mal[e.playerId] += d; }
     $("day-break").innerHTML = `<div class="lbl">Bonus e malus della giornata</div>${dayBreakdownHTML(S.boardDay)}`;
@@ -403,11 +403,11 @@
 
   /* ---------- programma ---------- */
   const ICONS = {apertura:"🥂", shooting:"📸", pigiama:"🧦", ppt:"📊", tradizioni:"🍻", ape:"⛸️", santa:"🎁", tombola:"🎲", festa:"🎂", premi:"🏆"};
-  const whoList = (who, day) => hiddenDay(day) ? `<span class="none">?? · si scopre il 28</span>`
+  const whoList = (who, day) => hiddenDay(day) ? `<span class="none">?? · si scopre il 31</span>`
     : who.length ? who.map(p => `<span class="mini" style="--pc:${colorOf(p)}" title="${esc(p.name)}">${esc(p.name)}</span>`).join("") : `<span class="none">Ancora nessuno</span>`;
   const beforeStart = () => !S.trial && NOW() < START.getTime();
   /* per chi non è admin il programma è coperto fino al 1° dicembre, poi si vede tutto.
-     Le note con notesFrom (la sorpresa della festa del 27) compaiono solo dal 21 a mezzanotte */
+     Le note con notesFrom (la sorpresa della festa del 30) compaiono solo dal 21 a mezzanotte */
   /* notesFrom si legge anche da js/dati.js, così la sorpresa resta nascosta anche se il database non è ancora aggiornato */
   const notesOf = a => (a.notesFrom || SEED.activities[a.id]?.notesFrom) && beforeStart() && !S.admin ? [] : (a.notes || []);
   function renderDays(){
@@ -450,7 +450,7 @@
   function certsHTML(day, forceShow){
     const cs = certsOf(day);
     if (!cs.length) return `<p class="none" style="margin:0">Ancora nessun certificato consegnato.</p>`;
-    if (hiddenDay(day) && !forceShow) return `<p class="none" style="margin:0">${cs.length} ${cs.length === 1 ? "certificato consegnato" : "certificati consegnati"} · chi li ha presi si scopre il 28</p>`;
+    if (hiddenDay(day) && !forceShow) return `<p class="none" style="margin:0">${cs.length} ${cs.length === 1 ? "certificato consegnato" : "certificati consegnati"} · chi li ha presi si scopre il 31</p>`;
     return `<ul class="certs">${cs.map(c => `<li><span class="seal" aria-hidden="true">★</span><span class="cn">${esc(c.label.replace(/^Certificato · /, ""))}</span><span class="rwho">${takers("premi", c.label, day).map(p => `<span class="mini" style="--pc:${colorOf(p)}">${esc(p.name)}</span>`).join("") || `<span class="none">nessuno</span>`}</span></li>`).join("")}</ul>`;
   }
 
@@ -473,7 +473,7 @@
     const hiddenSel = fd && hiddenDay(fd);
     let evs = visible.filter(e => (!fp || (!e.extra && e.playerId === fp)) && (!fd || dayOf(e) === fd));
     const nHidden = all.filter(e => hiddenDay(dayOf(e)) && (!fp || e.playerId === fp) && (!fd || dayOf(e) === fd)).length;
-    const coveredBox = (hiddenSel || (!fd && (nHidden || (S.online && hidden())))) ? `<div class="lcover"><span class="q">??</span><div><b>${hiddenSel ? "Giornata coperta" : "Dal 26 dicembre lo storico è coperto"}</b><span>${nHidden ? `${nHidden} ${nHidden === 1 ? "voce si scopre" : "voci si scoprono"}` : "Le voci si scoprono"} il 28 a mezzanotte</span></div></div>` : "";
+    const coveredBox = (hiddenSel || (!fd && (nHidden || (S.online && hidden())))) ? `<div class="lcover"><span class="q">??</span><div><b>${hiddenSel ? "Giornata coperta" : "Dal 26 dicembre lo storico è coperto"}</b><span>${nHidden ? `${nHidden} ${nHidden === 1 ? "voce si scopre" : "voci si scoprono"}` : "Le voci si scoprono"} il 31 a mezzanotte</span></div></div>` : "";
     if (!evs.length){
       $("log").innerHTML = coveredBox || `<div class="lempty"><span aria-hidden="true">❄</span><b>Niente da mostrare</b><p>${fd || fp ? "Nessun bonus o malus con questi filtri." : "Nessun punto assegnato finora."}</p></div>`;
       return;
@@ -687,9 +687,9 @@
     closeSheet(); render();
   }
 
-  /* ---------- certificati (sera del 27) ---------- */
+  /* ---------- certificati (sera del 31) ---------- */
   function openCert(){
-    if (!certOpen()){ toast("I certificati si consegnano il 27 dalle 23 a mezzanotte.", null, true); return; }
+    if (!certOpen()){ toast("I certificati si consegnano il 31 dalle 23 a mezzanotte.", null, true); return; }
     sheet = {cert:{sel:new Set()}};
     $("sheet-root").innerHTML = `<div class="scrim" id="scrim"><div class="sheet cert-sheet" role="dialog" aria-modal="true" aria-labelledby="ce-t">
       <div class="grab" aria-hidden="true"></div>
@@ -870,7 +870,9 @@
       ["Jolly del Presidente", pts.filter(e => e.jolly).length, "j"],
       ["Mini-sfide giocate", S.extras.filter(x => x.type !== "cert").length, "x"],
       ["Certificati consegnati", certsOf(CERT_DAY).length, "c"]];
-    const days = DAYS.map(d => ({d, acts:actsOf(d).map(a => a.id), n:pts.filter(e => dayOf(e) === d && !e.auto).length}));
+    /* le sette giornate della cerimonia: quelle con un'attività in programma (la premiazione non conta); con la proroga
+       i giorni senza programma non hanno un regalo loro */
+    const days = DAYS.filter(d => actsOf(d).some(a => a.id !== "premi")).map(d => ({d, acts:actsOf(d).map(a => a.id), n:pts.filter(e => dayOf(e) === d && !e.auto).length}));
     const best = (filter) => { const c = {}; for (const e of pts) if (filter(e)) c[e.playerId] = (c[e.playerId] || 0) + 1;
       const top = Math.max(0, ...Object.values(c)); return top ? {n:top, ids:Object.keys(c).filter(id => c[id] === top)} : null; };
     const titles = [
@@ -946,7 +948,7 @@
     fireworks.calm = (!page.startsWith("rank") || page === "rank-intro") && page !== "thanks";
     if (page === "thanks") fireworks.intense = false;
     let body;
-    if (page === "intro") body = `<div class="cer-hero"><div class="eyebrow">28 dicembre 2026 · mezzanotte</div><h2>Chiusura ufficiale</h2><div class="script">Winter Edition</div></div>
+    if (page === "intro") body = `<div class="cer-hero"><div class="eyebrow">31 dicembre 2026 · mezzanotte</div><h2>Chiusura ufficiale</h2><div class="script">Winter Edition</div></div>
       <figure class="proclama">
         <div class="pr-top">${pres ? `${CROWN}${avatar(pres, "pr-av")}` : ""}</div>
         <div class="pr-kicker">Messaggio del Presidente</div>
@@ -957,7 +959,7 @@
       </figure>
       ${others.length ? `<div class="pr-dir"><div class="lbl">Con il Direttivo</div><div class="pr-row">${others.map(p => `<span class="pr-m">${avatar(p)}<b>${esc(p.name)}</b><span class="role">${esc(p.role)}</span></span>`).join("")}</div></div>` : ""}
       ${goBtn("La settimana in numeri", "Il Direttivo sta per aprire la chiusura ufficiale…")}`;
-    else if (page === "numbers") body = `<div class="cer-hero"><div class="eyebrow">21 — 27 dicembre</div><h2>La settimana in numeri</h2></div>
+    else if (page === "numbers") body = `<div class="cer-hero"><div class="eyebrow">21 — 31 dicembre</div><h2>La settimana in numeri</h2></div>
       <div class="bb-wrap">${[0, 1].map(r => `<div class="bb-row"><svg class="bb-cord" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-6 6 Q150 54 306 6" class="c1"/><path d="M-6 6 Q150 54 306 6" class="c2"/>
           ${Array.from({length:11}, (_, j) => { const x = 15 + j * 27, t = (x + 6) / 312, y = 6 + 96 * t * (1 - t); return `<circle cx="${x}" cy="${y.toFixed(1)}" r="2.6" class="lt" style="--k:${j}"/>`; }).join("")}</svg>
@@ -985,7 +987,7 @@
         ${i > 0 ? `<div class="revealed"><div class="lbl">Già assegnati</div><ol>${titles.slice(0, i).reverse().map(x => `<li><span class="rv-r">${x.ic}</span>${avatar(player(x.ids[0]))}<b>${esc(x.name)}</b><span class="rv-p">${x.ids.map(player).filter(Boolean).map(p => esc(p.name)).join(", ")}</span></li>`).join("")}</ol></div>` : ""}`;
     }
     else if (page === "cert-intro") body = `<div class="ci-stage"><span class="seal xxl" aria-hidden="true">★</span>
-        <div class="eyebrow">Domenica 27 dicembre · ore 23</div><h2>I certificati</h2><div class="script">consegnati dal Direttivo</div>
+        <div class="eyebrow">Giovedì 31 dicembre · ore 23</div><h2>I certificati</h2><div class="script">consegnati dal Direttivo</div>
         <p class="ci-t">${certList.length} ${certList.length === 1 ? "certificato" : "certificati"} per chi ha lasciato il segno</p></div>
       ${goBtn("Il primo certificato", "Il Direttivo sta per consegnare il primo certificato…")}`;
     else if (page.startsWith("cert")){
@@ -1015,7 +1017,7 @@
         ${cer.remote ? `<p class="count-cap">Buone feste! Tra poco si chiude la cerimonia…</p>` : `<button class="btn gold big" data-cer="close" type="button">Chiudi e mostra la classifica</button>`}`;
     }
     else if (page === "rank-intro") body = `<div class="ri-stage"><div class="ri-trophy" aria-hidden="true"><span>\u{1F3C6}</span></div>
-        <div class="eyebrow">28 dicembre 2026 · mezzanotte</div><h2>La classifica finale</h2><div class="script">dall'ultimo posto al primo</div>
+        <div class="eyebrow">31 dicembre 2026 · mezzanotte</div><h2>La classifica finale</h2><div class="script">dall'ultimo posto al primo</div>
         <p class="ri-t">${cer.list.length} giocatori, sette giornate, <b>un solo vincitore</b></p>
         <div class="ri-faces" aria-hidden="true">${cer.list.map((x, i) => `<span style="--i:${i}">${avatar(x.p)}</span>`).join("")}</div></div>
       ${goNext()}`;
@@ -1324,7 +1326,7 @@
     /* due mini-sfide, con chi le ha vinte */
     const minis = [["2026-12-23", "Braccio di ferro", 1], ["2026-12-25", "Chi ride per primo perde", -1]];
     for (const [day, label, delta] of minis) shuffle(ids).slice(0, 1 + rnd(2)).forEach(pid => add(pid, delta, label, day, 100 + rnd(60)));
-    /* il 27: qualche punto prima delle 23, poi i certificati */
+    /* il 31: qualche punto prima delle 23, poi i certificati */
     for (let k = 0; k < 4; k++){ const p = pick(presets); add(pick(ids), p.delta, p.label, CERT_DAY, rnd(110)); }
     const certs = [["Miglior ballerino", 1], ["Re del karaoke", 1], ["Premio simpatia", 2]];
     for (const [name, n] of certs) shuffle(ids).slice(0, n).forEach(pid => add(pid, 1, "Certificato · " + name, CERT_DAY, 125 + rnd(20), {activityId:"premi"}));
@@ -1373,7 +1375,7 @@
   });
 
   /* il cambio di serata alle 6 del mattino aggiorna la pagina da solo */
-  /* cambi di fase: nuova giornata alle 6, solo certificati alle 23 del 27, chiusura a mezzanotte */
+  /* cambi di fase: nuova giornata alle 6, solo certificati alle 23 del 31, chiusura a mezzanotte */
   /* conta anche le tappe del programma (1° dicembre, 21 a mezzanotte) e l'apertura dei punti alle 19 del 21 */
   const phase = () => [currentDay(), certHour(), NOW() >= END.getTime(), NOW() >= PROGRAM_FROM.getTime(), NOW() >= START.getTime(), pointsYet()].join("|");
   let lastPhase = phase(), lastDay = currentDay();

@@ -217,3 +217,15 @@ Un ordine che funziona:
 6. **`tests/`**: le prove automatiche, utili anche per vedere il sito "usato" da uno script.
 
 Per provarlo sul proprio computer: scaricare il repository, svuotare `js/config.js` (così non tocca il database vero) e aprire `index.html` con il browser. Per l'Area admin si sceglie un PIN qualsiasi di almeno 4 cifre.
+
+## 14. Proroga fino al 31 dicembre (27/12/2026)
+
+Per febbre e problemi organizzativi la Settimana Pazza è stata prorogata il 27/12, senza rivoluzionare niente:
+
+- **si gioca dal 21 al 31 dicembre** (11 giornate in `DAYS`); i punti già assegnati non sono stati toccati;
+- **programma**: 28 e 29 giornate libere, **Festa nazionale il 30**, **Premiazione finale il 31** (`js/dati.js`; il database si allinea quando entra l'admin);
+- **chiusura** come prima ma spostata: il 31 punti fino alle 23, certificati dalle 23 a mezzanotte, «Scopri il vincitore» alle 00:00 del 1° gennaio (`END`, `CERT_DAY`, `CERT_FROM`);
+- **classifica coperta dal 26 fino alla chiusura**, come prima: la regola del database (`day < '2026-12-26'` o cerimonia fatta) non è cambiata;
+- **cerimonia**: restano le **sette giornate**, cioè i giorni con un'attività in programma oltre alla premiazione (21, 22, 23, 24, 25, 26, 30);
+- in pagina: «21 — 31 dicembre 2026», palline 21…31 sul filo, «Giornata N di 11», testi «si scopre il 31 a mezzanotte»;
+- prove aggiornate alle date nuove (03, 22: sera del 31 e mezzanotte del 1° gennaio; 21: festa il 30 e premiazione il 31; 09 ora conta i 7 regali della cerimonia).
